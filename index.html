@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Malik Haider Ali Awan - Voice Over Artist & News Anchor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Falling emoji background */
+        .emoji-rain-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -2;           /* far behind everything */
+            overflow: hidden;
+        }
+
+        .emoji-bg {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.18;         /* very subtle */
+            user-select: none;
+            animation: fall-bg linear forwards;
+            will-change: transform;
+            color: #60a5fa;        /* matches your accent color */
+            text-shadow: 0 0 8px rgba(96, 165, 250, 0.4);
+        }
+
+        @keyframes fall-bg {
+            to {
+                transform: translateY(120vh) rotate(540deg);
+            }
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+                        url('https://media.istockphoto.com/id/1311529896/vector/news-room-realistic-studio-for-recording-tv-programs-3d-newscasters-table-and-presentation.jpg?s=612x612&w=0&k=20&c=fTvVgjIQftFEE2FZ7Y1PB_6m5daVtsi1Ve1yYlXVovY=');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #60a5fa;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero h1 { font-size: 3.8rem; margin-bottom: 0.8rem; color: #f1f5f9; font-weight: 700; }
+        .hero h2 { font-size: 1.9rem; color: #94a3b8; margin-bottom: 2rem; font-weight: 400; }
+        .tagline { font-size: 1.35rem; max-width: 720px; margin: 0 auto; color: #cbd5e1; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 100px 30px; position: relative; z-index: 1; }
+
+        h3 {
+            color: #60a5fa;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        h3::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #60a5fa;
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .about-img {
+            width: 350px;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        .about-text { flex: 1; min-width: 300px; font-size: 1.15rem; color: #cbd5e1; }
+
+        .experience {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 16px;
+            padding: 50px 40px;
+            margin: 60px 0;
+            border: 1px solid rgba(96, 165, 250, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .channel-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px 30px;
+            margin-top: 3rem;
+            list-style: none;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .channel-item {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            transition: all 0.35s ease;
+        }
+        .channel-item:hover {
+            transform: translateY(-10px);
+            border-color: #60a5fa;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        .channel-logo { width: 120px; height: auto; margin-bottom: 15px; object-fit: contain; }
+        .channel-item h4 { color: #94a3b8; margin-bottom: 0.8rem; font-size: 1.1rem; }
+        .channel-item p { color: #60a5fa; font-weight: 600; font-size: 1.4rem; }
+
+        .demo-section { margin: 80px 0; position: relative; z-index: 1; }
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .demo-item {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            transition: all 0.4s ease;
+        }
+        .demo-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-color: #60a5fa;
+        }
+        .demo-item iframe {
+            border-radius: 12px 12px 0 0;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+            padding: 100px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 2.5rem 0;
+        }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: #60a5fa;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .social-btn:hover {
+            background: #93c5fd;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(96, 165, 250, 0.3);
+        }
+        .social-btn img { width: 28px; height: 28px; }
+        .email {
+            color: #60a5fa;
+            font-weight: 600;
+            font-size: 1.6rem;
+            text-decoration: none;
+        }
+        .email:hover { color: #93c5fd; text-decoration: underline; }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #0f172a;
+            color: #64748b;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .profile-img { width: 220px; height: 220px; }
+            .about-section { flex-direction: column; }
+            .about-img { width: 100%; max-width: 350px; }
+            .social-links { flex-direction: column; gap: 20px; }
+            .channel-list { grid-template-columns: 1fr; }
+            .demo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Falling emoji background layer -->
+    <div class="emoji-rain-bg" id="emojiRainBg"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+           <img src="https://scontent.flhe3-1.fna.fbcdn.net/v/t39.30808-6/640479802_4600064083554409_8075856339686318560_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=100&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=MDG3-4RZG_UQ7kNvwHqVIaE&_nc_oc=AdkuYX9RCDUk7ANBrMe5HIxrF6Vml_d4X-dvsP6YbtsZYsoS60LNRN8_dPvmNz3vNGg&_nc_zt=23&_nc_ht=scontent.flhe3-1.fna&_nc_gid=5_gUE_BwRYIFVV8BI0PxSA&oh=00_Afvu_Kcylf8xE1G5k6A7pBxvW_RyszcjLfDYDOrf1Q54pQ&oe=699F9FA6" alt="News Anchor at Desk" class="about-img">
+            <h1>Malik Haider Ali Awan</h1>
+            <h2>Professional Voice Over Artist | News Anchor</h2>
+            <p class="tagline">
+                The Voice Behind the News • Professional & Powerful Delivery • Trusted by Leading Pakistani News Channels
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <h3>About Me</h3>
+        <div class="about-section">
+           <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV0-uQZVDBwurdSFfaNmc8RHDT2CcOQ2csew&s" alt="Professional News Anchor in Studio" class="profile-img">
+            <p class="about-text">
+                I am Malik Haider Ali Awan, a professional Voice Over Artist and experienced News Anchor with a strong presence in Pakistani electronic media. 
+                With a clear, confident, and impactful voice, I have delivered news, hosted programs, provided voice overs for various prestigious media platforms and also an influencer.
+            </p>
+        </div>
+
+        <div class="experience">
+            <h3>Professional Experience</h3>
+            <ul class="channel-list">
+                <li class="channel-item">
+                    <img src="https://i.ytimg.com/vi/yvv2MXtcqoQ/sddefault.jpg?v=68ee1097" alt="Roze News" class="channel-logo">
+                    <h4>News Anchor & Voice Artist</h4>
+                    <p>Roze News</p>
+                </li>
+                <li class="channel-item">
+                    <img src="https://i.ytimg.com/vi/ko1sv2zSON4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAS2Jst7utLAVRtYxavOWOvTxYHdA" alt="City 42" class="channel-logo">
+                    <h4>News Anchor</h4>
+                    <p>City 42</p>
+                </li>
+                <li class="channel-item">
+                    <img src="https://i.ytimg.com/vi/l18WSuRMtHo/hqdefault.jpg?v=6908a383" alt="24 News HD" class="channel-logo">
+                    <h4>Senior News Anchor</h4>
+                    <p>24 News HD</p>
+                </li>
+                <li class="channel-item">
+                    <img src="https://watch.toughprotection.com/uploads/tv_image/discover-pakistan.png" alt="Discover Pakistan" class="channel-logo">
+                    <h4>Host & Voice Over</h4>
+                    <p>Discover Pakistan</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+   <!-- DEMO REELS SECTION -->
+<div class="demo-section">
+    <h3>Demo Reels</h3>
+    <p style="text-align: center; font-size: 1.2rem; color: #cbd5e1; max-width: 800px; margin: 0 auto 3rem;">
+        Watch some of my news anchoring highlights and voice-over samples. Powerful delivery, crystal-clear Urdu/English, perfect for news bulletins, promos, and commercials.
+    </p>
+
+    <div class="demo-grid">
+        
+        <div class="demo-item">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    src="https://www.youtube.com/embed/QdWF2t5bjzA" 
+                    title="Voice Over Demo 1" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div style="padding: 20px; text-align: center;">
+                <h4 style="color: #94a3b8; margin-bottom: 0.5rem;">Voice Over Demo - Promo Style</h4>
+                <p style="color: #60a5fa; font-weight: 600;">Promotional Narration Sample</p>
+            </div>
+        </div>
+
+        <div class="demo-item">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    src="https://www.youtube.com/embed/A0ETnS-TvY4" 
+                    title="Voice Over Demo 2" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div style="padding: 20px; text-align: center;">
+                <h4 style="color: #94a3b8; margin-bottom: 0.5rem;">Voice Over Demo - Product Promo</h4>
+                <p style="color: #60a5fa; font-weight: 600;">Crunchy & Spicy Fun Narration</p>
+            </div>
+        </div>
+
+        <div class="demo-item">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    src="https://www.youtube.com/embed/VfBzeblwDKM" 
+                    title="Voice Over Demo 3" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div style="padding: 20px; text-align: center;">
+                <h4 style="color: #94a3b8; margin-bottom: 0.5rem;">Voice Over Demo 3</h4>
+                <p style="color: #60a5fa; font-weight: 600;">Commercial / Promo Sample</p>
+            </div>
+        </div>
+
+        <div class="demo-item">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    src="https://www.youtube.com/embed/Vv3g8-cQhD8" 
+                    title="Demo Voice Over - Gwadar Airport Narration" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div style="padding: 20px; text-align: center;">
+                <h4 style="color: #94a3b8; margin-bottom: 0.5rem;">Demo Voice Over</h4>
+                <p style="color: #60a5fa; font-weight: 600;">Promotional Narration: Gwadar International Airport & CPEC</p>
+            </div>
+        </div>
+        <div class="demo-item">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    src="https://www.youtube.com/embed/8zsjXYv54V4" 
+                    title="Voice Over Demo - Metro Ramadan Promo" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div style="padding: 20px; text-align: center;">
+                <h4 style="color: #94a3b8; margin-bottom: 0.5rem;">Voice Over Demo - Ramadan Campaign</h4>
+                <p style="color: #60a5fa; font-weight: 600;">Promotional Narration: Metro Ramadan Blessings & Convenience</p>
+            </div>
+        </div>
+        <div class="demo-item">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    src="https://www.youtube.com/embed/JmXHmFLdpo8" 
+                    title="Voice Over Demo - Skills Training Promo" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div style="padding: 20px; text-align: center;">
+                <h4 style="color: #94a3b8; margin-bottom: 0.5rem;">Voice Over Demo - Training Program</h4>
+                <p style="color: #60a5fa; font-weight: 600;">Promotional Narration: Free Surgical Instruments Training (Hamara Hunar)</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <section class="contact">
+        <div class="container">
+            <h3>Let's Work Together</h3>
+            <p style="font-size: 1.3rem; margin: 1.5rem 0; color: #cbd5e1;">
+                For voice over projects, news anchoring, live programs, collaborations or inquiries
+            </p>
+
+            <p style="margin: 2rem 0; font-size: 1.5rem;">
+                Email: <a href="mailto:haiderawan.vo@gmail.com" class="email">haiderawan.vo@gmail.com</a>
+            </p>
+<div class="social-links">
+    <a href="https://www.instagram.com/haider.a.awan" target="_blank" class="social-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/2048px-Instagram_logo_2016.svg.png" alt="Instagram">
+        Follow on Instagram @haider.a.awan
+    </a>
+    <a href="https://www.tiktok.com/@haideraliawan06" target="_blank" class="social-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok">
+        Follow on TikTok @haideraliawan06
+    </a>
+    <a href="https://www.facebook.com/VO.Artist.Writer" target="_blank" class="social-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/2048px-Facebook_f_logo_%282019%29.svg.png" alt="Facebook">
+        Follow on Facebook @VO.Artist.Writer
+    </a>
+</div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <p>© 2025 Malik Haider Ali Awan • All Rights Reserved</p>
+    </div>
+
+    <!-- JavaScript for subtle falling emojis -->
+    <script>
+        const bgEmojis = ['📷', '📰', '📺', '🎤', '🎥'];
+
+        function createBgEmoji() {
+            const el = document.createElement('div');
+            el.classList.add('emoji-bg');
+            el.textContent = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
+
+            const left = Math.random() * 100;
+            el.style.left = left + 'vw';
+
+            const duration = Math.random() * 20 + 25; // 25–45 seconds → slow & calm
+            el.style.animationDuration = duration + 's';
+
+            const delay = Math.random() * 10;
+            el.style.animationDelay = delay + 's';
+
+            const size = Math.random() * 1.2 + 1.8; // 1.8–3rem
+            el.style.fontSize = size + 'rem';
+
+            const opacity = Math.random() * 0.13 + 0.12; // 0.12–0.25
+            el.style.opacity = opacity;
+
+            document.getElementById('emojiRainBg').appendChild(el);
+
+            setTimeout(() => el.remove(), (duration + delay + 5) * 1000);
+        }
+
+        // Start gentle rain
+        setInterval(createBgEmoji, 1200); // one every ~1.2 seconds
+
+        // Initial burst for immediate effect
+        for(let i = 0; i < 12; i++) {
+            createBgEmoji();
+        }
+    </script>
+
+</body>
+</html>
